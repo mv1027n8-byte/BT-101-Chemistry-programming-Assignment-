@@ -1,0 +1,126 @@
+# Assignment 5: Periodic Properties and Electronic Configuration
+# Name: Mayank
+# Section: CSE B
+#
+# This program supports atomic numbers 1 to 20.
+# It displays the orbital configuration, period, block,
+# valence electrons, and element classification.
+
+elements = {
+    1: ("Hydrogen", "H"),  2: ("Helium", "He"),
+    3: ("Lithium", "Li"),  4: ("Beryllium", "Be"),
+    5: ("Boron", "B"),     6: ("Carbon", "C"),
+    7: ("Nitrogen", "N"),  8: ("Oxygen", "O"),
+    9: ("Fluorine", "F"), 10: ("Neon", "Ne"),
+    11: ("Sodium", "Na"), 12: ("Magnesium", "Mg"),
+    13: ("Aluminium", "Al"), 14: ("Silicon", "Si"),
+    15: ("Phosphorus", "P"), 16: ("Sulfur", "S"),
+    17: ("Chlorine", "Cl"), 18: ("Argon", "Ar"),
+    19: ("Potassium", "K"), 20: ("Calcium", "Ca")
+}
+
+# Aufbau filling order for the first 20 elements.
+orbitals = [
+    ("1s", 2), ("2s", 2), ("2p", 6),
+    ("3s", 2), ("3p", 6), ("4s", 2)
+]
+
+def get_configuration(atomic_number):
+    remaining = atomic_number
+    parts = []
+
+    for orbital, capacity in orbitals:
+        if remaining == 0:
+            break
+        electrons = min(remaining, capacity)
+        parts.append(f"{orbital}^{electrons}")
+        remaining -= electrons
+
+    return " ".join(parts)
+
+def get_shell_distribution(atomic_number):
+    shells = [0, 0, 0, 0]
+    shell_number = {
+        "1s": 1, "2s": 2, "2p": 2,
+        "3s": 3, "3p": 3, "4s": 4
+    }
+
+    remaining = atomic_number
+    for orbital, capacity in orbitals:
+        if remaining == 0:
+            break
+        electrons = min(remaining, capacity)
+        shells[shell_number[orbital] - 1] += electrons
+        remaining -= electrons
+
+    return [count for count in shells if count > 0]
+
+def get_element_details(atomic_number):
+    name, symbol = elements[atomic_number]
+    configuration = get_configuration(atomic_number)
+    shells = get_shell_distribution(atomic_number)
+
+    period = len(shells)
+    valence_electrons = shells[-1]
+
+    # For the first 20 elements, the block is determined by
+    # the last occupied subshell in the Aufbau sequence.
+    if atomic_number == 2:
+        block = "s-block"
+    elif atomic_number in (5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18):
+        block = "p-block"
+    else:
+        block = "s-block"
+
+    classification = "Representative element"
+    return name, symbol, configuration, shells, period, block, \
+           valence_electrons, classification
+
+def show_first_20_elements():
+    print("\\nDATABASE: FIRST 20 ELEMENTS")
+    print("-" * 78)
+    print(f"{'No.':<5}{'Element':<15}{'Symbol':<8}"
+          f"{'Electronic configuration':<35}{'Valence e-':<10}")
+    print("-" * 78)
+
+    for number in range(1, 21):
+        name, symbol = elements[number]
+        config = get_configuration(number)
+        shells = get_shell_distribution(number)
+        print(f"{number:<5}{name:<15}{symbol:<8}"
+              f"{config:<35}{shells[-1]:<10}")
+
+def main():
+    print("=" * 55)
+    print("PERIODIC PROPERTIES AND ELECTRONIC CONFIGURATION")
+    print("=" * 55)
+
+    try:
+        atomic_number = int(input("Enter atomic number (1-20): "))
+
+        if atomic_number not in elements:
+            print("Invalid input! Please enter an atomic number from 1 to 20.")
+            return
+
+        (name, symbol, configuration, shells, period, block,
+         valence_electrons, classification) = get_element_details(atomic_number)
+
+        print("\\nELEMENT DETAILS")
+        print("-" * 35)
+        print(f"Element name          : {name}")
+        print(f"Symbol                : {symbol}")
+        print(f"Atomic number         : {atomic_number}")
+        print(f"Electronic config.    : {configuration}")
+        print(f"Shell distribution    : {'-'.join(map(str, shells))}")
+        print(f"Period                : {period}")
+        print(f"Block                 : {block}")
+        print(f"Valence electrons     : {valence_electrons}")
+        print(f"Classification        : {classification}")
+
+        show_first_20_elements()
+
+    except ValueError:
+        print("Invalid input! Please enter a whole number.")
+
+if __name__ == "__main__":
+    main()

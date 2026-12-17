@@ -1,0 +1,21 @@
+# Wavelength to Frequency Conversion
+
+c = 3 * 10**8
+
+wavelength = float(input("Enter wavelength in micrometres: "))
+
+if wavelength > 0:
+
+    wavelength_m = wavelength * 10**-6
+
+    frequency = c / wavelength_m
+
+    wavenumber = 10000 / wavelength
+
+    print("\n--- Conversion Results ---")
+    print("Wavelength:", wavelength, "micrometres")
+    print("Frequency:", frequency, "Hz")
+    print("Wavenumber:", wavenumber, "cm^-1")
+
+else:
+    print("Invalid Input! Wavelength must be positive.")

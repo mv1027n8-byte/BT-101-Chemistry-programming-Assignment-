@@ -1,0 +1,21 @@
+# Assignment 7: Beer-Lambert Law Calculator (UV Spectroscopy)
+
+print("BEER-LAMBERT LAW CALCULATOR")
+print("---------------------------")
+
+# Take input values from the user
+absorbance = float(input("Enter absorbance (A): "))
+molar_absorptivity = float(input("Enter molar absorptivity (epsilon): "))
+path_length = float(input("Enter path length (l) in cm: "))
+
+# Check that the denominator is not zero
+if molar_absorptivity <= 0 or path_length <= 0:
+    print("Error: Molar absorptivity and path length must be greater than zero.")
+else:
+    # Beer-Lambert Law: A = epsilon * c * l
+    # Rearranged formula: c = A / (epsilon * l)
+    concentration = absorbance / (molar_absorptivity * path_length)
+
+    print("\nRESULT")
+    print("-------")
+    print("Concentration =", concentration, "mol/L")

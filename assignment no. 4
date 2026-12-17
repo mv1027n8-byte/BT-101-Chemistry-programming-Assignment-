@@ -1,0 +1,117 @@
+# Assignment 4: Polymer Classification and Identification
+# Name: Mayank | Section: CSE B
+# Menu-driven polymer identification program (Python 3).
+
+polymers = {
+    "pvc": ("PVC (Polyvinyl Chloride)", "Thermoplastic",
+            "Vinyl chloride", "Tough, durable, chemically resistant, good electrical insulator.",
+            "Pipes, cable insulation, flooring, window frames, medical tubing.", False),
+    "pmma": ("PMMA (Polymethyl Methacrylate / Acrylic)", "Thermoplastic",
+             "Methyl methacrylate", "Transparent, lightweight, rigid, weather-resistant, excellent optical clarity.",
+             "Aircraft windows, signboards, lenses, display panels, vehicle lights.", False),
+    "teflon": ("Teflon (PTFE)", "Thermoplastic",
+               "Tetrafluoroethylene", "Excellent chemical and heat resistance, very low friction, non-stick.",
+               "Non-stick coatings, chemical linings, seals, gaskets, wire insulation.", False),
+    "nylon-6": ("Nylon-6", "Thermoplastic polyamide",
+                "Caprolactam", "Strong, tough, abrasion-resistant and wear-resistant.",
+                "Textile fibres, ropes, gears, bearings and engineering components.", False),
+    "nylon-6,6": ("Nylon-6,6", "Thermoplastic polyamide",
+                  "Hexamethylenediamine and adipic acid", "High strength, high melting point, tough and abrasion-resistant.",
+                  "Tyre cords, fabrics, ropes, machine parts and automotive components.", False),
+    "polyester": ("Polyester (PET)", "Thermoplastic",
+                  "Ethylene glycol and terephthalic acid", "Strong, lightweight, crease-resistant and a good moisture barrier.",
+                  "Textile fibres, beverage bottles, packaging films and engineering parts.", False),
+    "phenol-formaldehyde": ("Phenol-formaldehyde resin (Bakelite)", "Thermosetting polymer",
+                            "Phenol and formaldehyde", "Hard, rigid, heat-resistant, stable and electrically insulating.",
+                            "Electrical switches, plug boards, handles and moulded parts.", False),
+    "urea-formaldehyde": ("Urea-formaldehyde resin", "Thermosetting polymer",
+                          "Urea and formaldehyde", "Hard, rigid, scratch-resistant and electrically insulating.",
+                          "Plywood adhesives, particle boards, laminates and electrical fittings.", False),
+    "buna-n": ("Buna-N (Nitrile rubber / NBR)", "Elastomer; cross-linked and thermoset-like after vulcanization",
+               "1,3-butadiene and acrylonitrile", "Flexible; excellent resistance to oils, fuels and many chemicals.",
+               "Oil seals, fuel hoses, gaskets, gloves and O-rings.", False),
+    "buna-s": ("Buna-S (Styrene-butadiene rubber / SBR)", "Elastomer; cross-linked and thermoset-like after vulcanization",
+               "1,3-butadiene and styrene", "Elastic, good abrasion resistance and ageing performance.",
+               "Automobile tyres, shoe soles, conveyor belts and rubber goods.", False),
+    # Additional biodegradable examples:
+    "pla": ("PLA (Polylactic Acid)", "Biodegradable thermoplastic polyester",
+            "Lactic acid (often via lactide)", "Bio-based and compostable under suitable industrial conditions.",
+            "Compostable packaging, disposable cups, 3D-printing filament and medical devices.", True),
+    "pha": ("PHA (Polyhydroxyalkanoates)", "Biodegradable thermoplastic polyester",
+            "Hydroxyalkanoate units produced by microorganisms", "Biodegradable and biocompatible; properties vary by composition.",
+            "Compostable packaging, agricultural films and selected biomedical products.", True),
+    "pcl": ("PCL (Polycaprolactone)", "Biodegradable thermoplastic polyester",
+            "Caprolactone", "Flexible, low melting temperature; biodegradable under suitable conditions.",
+            "Drug delivery, tissue engineering, polymer blends and specialty packaging.", True),
+    "starch": ("Starch-based bioplastic", "Biodegradable thermoplastic blend (formulation-dependent)",
+               "Glucose units in starch, usually with plasticizers or other polymers",
+               "Renewable, moisture-sensitive and biodegradable in suitable environments.",
+               "Compostable bags, loose-fill packaging and disposable packaging.", True)
+}
+
+aliases = {
+    "ptfe": "teflon", "polytetrafluoroethylene": "teflon",
+    "acrylic": "pmma", "polymethyl methacrylate": "pmma",
+    "polyvinyl chloride": "pvc", "nylon 6": "nylon-6",
+    "nylon 6,6": "nylon-6,6", "pet": "polyester",
+    "bakelite": "phenol-formaldehyde", "phenol formaldehyde": "phenol-formaldehyde",
+    "urea formaldehyde": "urea-formaldehyde", "nbr": "buna-n",
+    "nitrile rubber": "buna-n", "sbr": "buna-s",
+    "styrene-butadiene rubber": "buna-s", "polylactic acid": "pla",
+    "polyhydroxyalkanoates": "pha", "polycaprolactone": "pcl",
+    "starch-based bioplastic": "starch"
+}
+
+def show_polymer(key):
+    name, classification, monomers, properties, applications, biodegradable = polymers[key]
+    print("\n" + "=" * 58)
+    print(name)
+    print("=" * 58)
+    print("Classification       :", classification)
+    print("Monomer(s)           :", monomers)
+    print("Important properties :", properties)
+    print("Engineering uses     :", applications)
+    print("Biodegradable?       :", "Yes" if biodegradable else "No / not generally")
+    if biodegradable:
+        print("Note                 : Breakdown depends on environmental conditions.")
+    if key in ("buna-n", "buna-s"):
+        print("Note                 : These are elastomers, not ordinary rigid plastics.")
+    print("=" * 58)
+
+def show_list():
+    print("\nAVAILABLE POLYMERS")
+    for key, data in polymers.items():
+        print("-", data[0], "[", key, "]")
+
+def show_biodegradable():
+    print("\nBIODEGRADABLE POLYMERS")
+    for key, data in polymers.items():
+        if data[5]:
+            print("-", data[0], "[", key, "]")
+
+def main():
+    print("POLYMER IDENTIFICATION SYSTEM")
+    while True:
+        print("\nEnter a polymer name or abbreviation.")
+        print("Commands: list | bio | all | exit")
+        choice = input("Your choice: ").strip().lower()
+        choice = choice.replace("_", "-")
+        if choice == "exit":
+            print("Thank you for using the program.")
+            break
+        elif choice == "list":
+            show_list()
+        elif choice == "bio":
+            show_biodegradable()
+        elif choice == "all":
+            for key in polymers:
+                show_polymer(key)
+        else:
+            key = aliases.get(choice, choice)
+            if key in polymers:
+                show_polymer(key)
+            else:
+                print("Polymer not found. Type 'list' to see available choices.")
+
+if __name__ == "__main__":
+    main()

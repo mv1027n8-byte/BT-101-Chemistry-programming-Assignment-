@@ -1,0 +1,64 @@
+# Assignment 1: Water Analysis and Hardness Calculation
+# Name: Mayank | Section: CSE B
+# Run with Python 3. No external libraries are needed.
+
+def positive(prompt, allow_zero=False):
+    while True:
+        try:
+            x = float(input(prompt))
+            if x < 0 or (x == 0 and not allow_zero):
+                print("Enter a valid positive value.")
+            else:
+                return x
+        except ValueError:
+            print("Please enter a number.")
+
+def hardness_category(value):
+    if value < 75:
+        return "Soft water"
+    elif value < 150:
+        return "Moderately hard water"
+    elif value <= 300:
+        return "Hard water"
+    return "Very hard water"
+
+def main():
+    print("=" * 50)
+    print("WATER QUALITY AND HARDNESS ANALYSIS")
+    print("=" * 50)
+
+    sample = positive("Water sample volume (mL): ")
+    edta = positive("Volume of EDTA consumed (mL): ")
+    molarity = positive("Molarity of EDTA (mol/L): ")
+
+    # Total hardness in mg/L (ppm) as CaCO3
+    # Formula: (EDTA volume x EDTA molarity x 100000) / sample volume
+    total = (edta * molarity * 100000) / sample
+
+    print("\nTOTAL HARDNESS RESULT")
+    print("-" * 40)
+    print(f"Total hardness: {total:.2f} mg/L (ppm) as CaCO3")
+    print("Water category:", hardness_category(total))
+
+    answer = input("\nAre temporary and permanent hardness values available? (y/n): ").strip().lower()
+    if answer == "y":
+        temporary = positive("Temporary hardness (mg/L as CaCO3): ", True)
+        permanent = positive("Permanent hardness (mg/L as CaCO3): ", True)
+        combined = temporary + permanent
+        print("\nHARDNESS CONTRIBUTION")
+        print("-" * 40)
+        print(f"Combined hardness: {combined:.2f} mg/L as CaCO3")
+        if combined == 0:
+            print("Percentage contribution is undefined because both values are zero.")
+        else:
+            print(f"Temporary hardness: {temporary / combined * 100:.2f}%")
+            print(f"Permanent hardness: {permanent / combined * 100:.2f}%")
+    elif answer == "n":
+        print("Percentage contribution not calculated; separate values were not provided.")
+    else:
+        print("Invalid response. Percentage contribution skipped.")
+
+    print("\nProgram completed successfully.")
+
+if __name__ == "__main__":
+    main()
